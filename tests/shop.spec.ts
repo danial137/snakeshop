@@ -10,6 +10,7 @@ test("shopper designs and orders a case, staff ships it, and other accounts cann
   page,
   browser,
 }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
   const buyerEmail = "buyer-" + randomUUID() + "@example.test";
   await page.goto("/configure/upload");
   await expect(page).toHaveURL(/\/login/);
@@ -104,6 +105,7 @@ test("shopper designs and orders a case, staff ships it, and other accounts cann
       db.close();
     }
     const panel = await staff.newPage();
+    await panel.setViewportSize({ width: 375, height: 812 });
     await panel.goto(origin + "/dashboard");
     await panel.getByText(orderId.slice(0, 8), { exact: true }).click();
     for (const status of ["paid", "production", "shipped"]) {
@@ -119,7 +121,11 @@ test("shopper designs and orders a case, staff ships it, and other accounts cann
     await page.reload();
     await expect(page.getByText("Shipped", { exact: true })).toBeVisible();
     await expect(page.getByText("TEST-12345", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Open menu" }).click();
     await page.getByRole("button", { name: "Change language" }).click();
+    const close = page.getByRole("button", { name: "بستن منو" });
+    await expect(close).toBeVisible();
+    await close.click();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByText("ارسال شده", { exact: true })).toBeVisible();
   } finally {

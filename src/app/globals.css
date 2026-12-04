@@ -237,8 +237,36 @@ details.shop-card[open] > :is(p,article,form) { margin-top:.8rem; }
   .studio-grid,.auth-layout { grid-template-columns:1fr; }
   .auth-layout aside { display:none; }
   .preview-stage { min-height:25rem; }
-  .nav-design { display:none; }
   .dashboard-stats { grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); }
+}
+/* The disclosure shares the desktop navigation links and account permissions. */
+.nav-trigger, .nav-mobile-label { display:none; }
+.nav-preferences { display:flex; align-items:center; gap:.3rem; }
+.shop-navigation { position:relative; }
+@media (width < 48rem) {
+  .shop-navigation { min-height:3.5rem; padding-block:.35rem; }
+  .nav-trigger { display:grid; place-items:center; width:44px; height:44px; border-radius:.65rem; cursor:pointer; }
+  .nav-trigger[aria-expanded=true] { background:var(--muted); }
+  .shop-nav-links { display:none; position:absolute; inset-inline:0; inset-block-start:100%;
+    max-height:calc(100dvh - 3.5rem); overflow-y:auto; overscroll-behavior:contain;
+    padding:.5rem max(1rem,env(safe-area-inset-right)) max(.75rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));
+    background:var(--background); border-bottom:1px solid var(--border); box-shadow:0 12px 20px #0001; }
+  .shop-nav-links[data-open=true] { display:grid; gap:.125rem; }
+  .shop-nav-links > a { display:flex; align-items:center; gap:.6rem; padding:.65rem .75rem; min-height:44px; border-radius:.5rem; }
+  .shop-nav-links > a:hover, .shop-nav-links > a:focus-visible { background:var(--muted); }
+  .nav-mobile-label { display:inline; }
+  .nav-preferences { border-top:1px solid var(--border); margin-top:.4rem; padding-top:.35rem; }
+  .nav-preferences button { min-width:44px; min-height:44px; }
+  .range-group input, .range-group label > *, .cart-row > div, .studio-grid > * { min-width:0; }
+  .range-group label { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; }
+  .shop-card { overflow-wrap:anywhere; }
+  .shop-card input, .shop-card select, .studio-controls input, .studio-controls select, .auth-form input { font-size:1rem; }
+  .studio-steps { gap:.45rem 1rem; }
+}
+@media (max-width:30rem) {
+  .shop-wrap { padding-inline:1rem; }
+  .preview-stage { padding:1rem; }
+  .shop-card form.shop-actions { flex-direction:column; align-items:stretch; }
 }
 @media print {
   .shop-header,footer,.shop-actions { display:none !important; }
