@@ -1,13 +1,14 @@
 import "./globals.css";
-import { Vazirmatn } from "next/font/google";
+import "@fontsource/vazirmatn/400.css";
+import "@fontsource/vazirmatn/600.css";
+import "@fontsource/vazirmatn/700.css";
+import type { Metadata } from "next";
 import ThemeProvider from "@/components/ThemeProvider";
 import { getLocale } from "@/lib/locale";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-});
+export const metadata: Metadata = { title: "SnakeShop | Custom Phone Cases", description: "Design a phone case with your own photo, preview it and track your order." };
 
 export default async function RootLayout({
   children,
@@ -23,7 +24,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${locale === "fa" ? vazirmatn.className : ""} bg-white text-gray-900 dark:bg-zinc-950 dark:text-zinc-100`}
+        className={`${locale === "fa" ? "font-fa" : ""} bg-white text-gray-900 dark:bg-zinc-950 dark:text-zinc-100`}
       >
         <ThemeProvider>
           <Navbar />
