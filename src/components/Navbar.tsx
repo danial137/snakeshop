@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
+import NavigationMenu from "./NavigationMenu";
 import ThemeToggle from "./ThemeToggle";
 import LangToggle from "./LangToggle";
 import { getLocale } from "@/lib/locale";
@@ -13,24 +14,32 @@ export default async function Navbar() {
   const t = words[locale];
   return (
     <header className="shop-header">
-      <nav className="shop-navigation">
+      <nav
+        className="shop-navigation"
+        aria-label={locale === "fa" ? "ناوبری اصلی" : "Main navigation"}
+      >
         <Link href="/" className="shop-brand">
           Snake<span>Shop</span>
         </Link>
-        <div className="shop-nav-links">
-          <Link className="nav-design" href="/configure/upload">
-            {t.design}
-          </Link>
+        <NavigationMenu
+          openLabel={locale === "fa" ? "باز کردن منو" : "Open menu"}
+          closeLabel={locale === "fa" ? "بستن منو" : "Close menu"}
+        >
+          <Link href="/configure/upload">{t.design}</Link>
+          {user && <Link href="/orders">{t.orders}</Link>}
           {user?.role === "admin" && <Link href="/dashboard">{t.admin}</Link>}
           <Link href={user ? "/account" : "/login"}>
             {user ? t.account : t.signIn}
           </Link>
           <Link href="/cart" aria-label={t.cart} title={t.cart}>
-            <ShoppingBag size={20} />
+            <ShoppingBag size={20} aria-hidden="true" />
+            <span className="nav-mobile-label">{t.cart}</span>
           </Link>
-          <LangToggle locale={locale} label={nav.lang} />
-          <ThemeToggle label={nav.theme} />
-        </div>
+          <div className="nav-preferences">
+            <LangToggle locale={locale} label={nav.lang} />
+            <ThemeToggle label={nav.theme} />
+          </div>
+        </NavigationMenu>
       </nav>
     </header>
   );
