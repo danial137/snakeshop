@@ -25,19 +25,19 @@ const Footer = async () => {
           <div className="flex items-center justify-center">
             <div className="flex space-x-8">
               <Link
-                href="#"
+                href="/policies/terms"
                 className="text-sm text-muted-foreground hover:text-gray-600 dark:hover:text-zinc-300"
               >
                 {t.terms}
               </Link>
               <Link
-                href="#"
+                href="/policies/privacy"
                 className="text-sm text-muted-foreground hover:text-gray-600 dark:hover:text-zinc-300"
               >
                 {t.privacy}
               </Link>
               <Link
-                href="#"
+                href="/policies/cookies"
                 className="text-sm text-muted-foreground hover:text-gray-600 dark:hover:text-zinc-300"
               >
                 {t.cookie}

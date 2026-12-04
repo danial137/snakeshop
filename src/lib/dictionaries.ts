@@ -6,7 +6,7 @@ export const dictionaries = {
       login: "Log in",
       signUp: "Sign up",
       signOut: "Sign Out",
-      case: "Ceate Case",
+      case: "Create Case",
     },
     home: {
       heroBefore: "Your Image on a ",

@@ -1,158 +1,45 @@
-# 🐍 SnakeShop
+# SnakeShop
 
-A modern and responsive e-commerce web application built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**.
+A bilingual Next.js shop for made-to-order phone cases. Customers upload an image, choose a phone model and case options, adjust the crop, review the bag, enter a delivery address and track the order. Staff can review artwork and update fulfillment from the dashboard.
 
-SnakeShop is designed as a clean and scalable online shopping interface with a focus on modern UI, responsive layouts, reusable components, and a smooth user experience.
+## Run locally
 
-## ✨ Features
+Use Node.js 24 and pnpm.
 
-- 🛍️ Modern e-commerce interface
-- 📱 Fully responsive design
-- 🎨 Clean and modern UI
-- 🧩 Reusable React components
-- ⚡ Fast performance with Next.js
-- 🌙 Modern styling with Tailwind CSS
-- 🧱 Component-based architecture
-- 🎯 Type-safe development with TypeScript
-- 🔎 Product-focused shopping experience
-- 📐 Responsive layouts for desktop, tablet, and mobile
-
-## 🛠️ Tech Stack
-
-- **Next.js 16**
-- **React 19**
-- **TypeScript**
-- **Tailwind CSS 4**
-- **shadcn/ui**
-- **Lucide React**
-- **Base UI**
-- **ESLint**
-- **pnpm**
-
-## 📂 Project Structure
-
-```text
-snakeshop/
-├── public/
-├── src/
-├── components.json
-├── eslint.config.mjs
-├── next.config.ts
-├── package.json
-├── pnpm-lock.yaml
-├── postcss.config.mjs
-├── tsconfig.json
-└── README.md
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- Node.js
-- pnpm
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/danial137/snakeshop.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd snakeshop
-```
-
-Install dependencies:
-
-```bash
-pnpm install
-```
-
-### Run the Development Server
-
-```bash
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open your browser and visit:
+Open [localhost:3000](http://localhost:3000). Sign up from the navigation. SQLite tables are created automatically when the app first needs the database. The default database is `data/shop.db`.
 
-```text
-http://localhost:3000
+Grant the dashboard role only to a trusted existing account:
+
+```sh
+pnpm admin you@example.com
 ```
 
-## 📦 Available Scripts
+Open `/dashboard`. To revoke access, run the same command with `revoke` after the email. Roles are read from the database, so changes apply to existing sessions.
 
-| Command | Description |
-|---|---|
-| `pnpm dev` | Start the development server |
-| `pnpm build` | Build the application for production |
-| `pnpm start` | Start the production server |
-| `pnpm lint` | Run ESLint |
+## Payments and shipping
 
-## 🎨 Design & UI
+The default payment mode is **manual**. Place an order locally to test the complete checkout. The order is saved as **Awaiting payment**. Staff can confirm receipt, move it into production, add a shipment tracking number and mark it delivered. Manual payment confirmation is a staff action and never charges a customer.
 
-SnakeShop focuses on creating a modern shopping experience through:
+For hosted Stripe Checkout, copy `.env.example` to `.env.local` or configure the variables on the host. Set `PAYMENT_MODE=stripe`, `APP_URL` to the canonical shop origin, and set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. Register the endpoint `/api/payments/webhook` with the events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Test with Stripe test keys first. The signed webhook confirms paid orders against their stored Checkout Session, amount and USD currency. See [Stripe Checkout fulfillment](https://docs.stripe.com/checkout/fulfillment).
 
-- Clean visual hierarchy
-- Responsive layouts
-- Reusable UI components
-- Consistent spacing and typography
-- Modern interactive elements
-- Mobile-friendly design
+The starting catalog uses USD, a $29 base price and $5 shipping, waived at $75. Edit the model list and pricing in `src/lib/catalog.ts` before taking real orders. Confirm delivery zones, taxes, customer support and final shop policies for your business before going live. Shipping status and tracking are managed by staff. The app does not purchase shipping labels or send email.
 
-The UI is built with **Tailwind CSS** and reusable components powered by **shadcn/ui**.
+## Storage and deployment
 
-## 🧠 What I Practiced
+The production build runs on a Node.js host. Use a persistent volume for SQLite or set `DATABASE_URL` and `DATABASE_AUTH_TOKEN` for hosted libSQL. A file database on Vercel is rejected because deployments need shared durable storage. Use a clean production database and HTTPS; set `APP_URL` to your public origin. Back up the database, including customer artwork. For higher volume, move artwork to private object storage with authorized download links.
 
-This project was built to strengthen practical frontend development skills, including:
+The case preview approximates camera cutouts. The dashboard gives staff the uploaded artwork and the customer's model, material, finish, color and crop settings. Match those settings to your manufacturer's template before printing. Registration uses the shop's email/password accounts and the account page supports changing an existing password. The original, unfinished Kinde integration has been replaced. Email verification and automated email recovery require an email provider. Have a support process in place before opening registration to real customers.
 
-- Building reusable React components
-- Working with Next.js App Router
-- TypeScript-based development
-- Responsive web design
-- Component composition
-- Modern CSS with Tailwind CSS
-- Structuring a scalable frontend project
-- Creating production-oriented UI
+## Verification
 
-## 📸 Screenshots
-
-> Screenshots can be added here to showcase the main pages and responsive layouts.
-
-```text
-Coming soon...
-```
-
-## 🚀 Deployment
-
-The project can be deployed easily using platforms such as **Vercel**.
-
-For production deployment:
-
-```bash
+```sh
+pnpm lint
 pnpm build
-pnpm start
+pnpm exec playwright install chromium
+pnpm test:e2e
 ```
-
-## 🔗 Links
-
-- **GitHub:** https://github.com/danial137/snakeshop
-
-## 👨‍💻 Author
-
-**Danial Fakhrabadi**
-
-Frontend / Software Developer
-
-- GitHub: https://github.com/danial137
-- LinkedIn: https://www.linkedin.com/in/danial-fakhrabadi-334a33436
-
----
-
-⭐ If you find this project useful or interesting, feel free to give it a star!

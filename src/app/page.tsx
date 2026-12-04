@@ -1,8 +1,6 @@
 import MaxWIdthWraper from "@/components/MaxWIdthWraper";
 import Phone from "@/components/Phone";
-import { Checkbox } from "@base-ui/react";
 import { ArrowRight, Check, Star } from "lucide-react";
-import Image from "next/image";
 import { getLocale } from "@/lib/locale";
 import { dictionaries } from "@/lib/dictionaries";
 import { Icons } from "@/components/Icon";
@@ -21,7 +19,7 @@ export default async function Home() {
           <div className="col-span-2 px-6 lg:px-0 lg:pt-4">
             <div className="relative mx-auto text-center lg:text-start flex flex-col items-center lg:items-start ">
               <div className="absolute inset-0 -top-10 w-16 sm:-top-14 sm:w-20 md:-top-16 md:w-24 lg:-top-20 lg:w-28">
-                <img src="/snake-1.png" className="w-full " />
+                <img alt="" src="/snake-1.png" className="w-full " />
               </div>
 
               <h1 className="relative w-fit lg:-inset-s-15 my-6 lg:m-14 tracking-tight text-balance font-bold leading-tight! text-gray-900 dark:text-zinc-50 text-5xl md:text-6xl lg:text-7xl">
@@ -39,7 +37,6 @@ export default async function Home() {
               </p>
 
               <ul className="mt-8 space-y-2 text-start font-medium flex flex-col items-center sm:items-start">
-                <div className="space-y-2">
                   {t.features.map((feature) => (
                     <li
                       key={feature}
@@ -49,8 +46,11 @@ export default async function Home() {
                       {feature}
                     </li>
                   ))}
-                </div>
               </ul>
+
+              <Link href="/configure/upload" className="primary-btn mt-8">
+                {t.createNow} <ArrowRight className="size-4 rtl:rotate-180" />
+              </Link>
 
               <div className="mt-12 flex flex-col sm:flex-row items-center sm:items-start gap-5">
                 <div className="flex -space-x-4 ">
@@ -102,10 +102,12 @@ export default async function Home() {
           <div className="col-span-full lg:col-span-1 w-full flex justify-center px-8 sm:px-16 md:px-0 mt-32 lg:mx-0 lg:mt-20 h-fit">
             <div className="relative md:max-w-xl">
               <img
+                alt=""
                 src={locale === "fa" ? "/yourpik.png" : "/your-image.png"}
                 className="absolute w-40 lg:w-52 inset-s-56 -top-20 select-none hidden sm:block lg:hidden xl:block dark:bg-white"
               />
               <img
+                alt=""
                 src="/line.png"
                 className="absolute w-20 -inset-s-6 -bottom-6 select-none"
               />
@@ -129,7 +131,7 @@ export default async function Home() {
               {t.reviews.titleAfter}
             </h2>
 
-            <img src="/snake-2.png" className="w-24 order-0 lg:order-2" />
+            <img alt="" src="/snake-2.png" className="w-24 order-0 lg:order-2" />
           </div>
 
           <div className="mx-auto grid max-w-2xl grid-cols-1 px-4 lg:mx-0 lg:max-w-none lg:grid-cols-2 gap-y-16 ">
@@ -164,7 +166,7 @@ export default async function Home() {
                   <div className="flex gap-1.5 items-center text-zinc-600">
                     <Check className="h-4 w-4 stroke-[3px] text-green-600" />
 
-                    <p className="text-sm"> Verified Purchase </p>
+                    <p className="text-sm"> {locale === "fa" ? "نظر نمونه" : "Sample review"} </p>
                   </div>
                 </div>
               </div>
@@ -202,7 +204,7 @@ export default async function Home() {
                   <div className="flex gap-1.5 items-center text-zinc-600">
                     <Check className="h-4 w-4 stroke-[3px] text-green-600" />
 
-                    <p className="text-sm"> Verified Purchase </p>
+                    <p className="text-sm"> {locale === "fa" ? "نظر نمونه" : "Sample review"} </p>
                   </div>
                 </div>
               </div>
@@ -241,7 +243,7 @@ export default async function Home() {
 
               <div className="relative h-80 md:h-full w-full md:justify-self-end max-w-sm rounded-xl bg-gray-900/10 lg:rounded-2xl">
                 <img
-                  src="horse.jpg"
+                  src="/horse.jpg"
                   alt=""
                   className="rounded-md object-cover bg-white shadow-2xl ring-1 ring-gray-900/10 h-full w-full"
                 />
@@ -258,7 +260,7 @@ export default async function Home() {
               </li>
             ))}
 
-            <div className="flex justify-center">
+            <li className="flex justify-center">
               <Link
                 href="/configure/upload"
                 className={buttonVariants({
@@ -268,7 +270,7 @@ export default async function Home() {
               >
                 {t.createNow} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Link>
-            </div>
+            </li>
           </ul>
         </MaxWIdthWraper>
       </section>
